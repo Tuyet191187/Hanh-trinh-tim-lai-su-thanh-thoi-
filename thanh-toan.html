@@ -3,6 +3,23 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '1678547590026817');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=1678547590026817&ev=PageView&noscript=1"
+/></noscript>
+<!-- End Meta Pixel Code -->
 <title>Thanh Toán – Tìm Lại Sự Thảnh Thơi Trong 14 Ngày</title>
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet"/>
 <style>
@@ -394,6 +411,17 @@ document.getElementById('qrImage').src = qrUrl;
 const zaloMessage = `Em đã chuyển khoản xong, mã đơn hàng ${orderCode}, tên ${name}, em không có email, chị gửi tài liệu giúp em qua Zalo nhé ạ`;
 
 function openZaloWithMessage() {
+  localStorage.setItem('kh_paid', 'pending');
+
+  // Gửi sự kiện Purchase cho Facebook Pixel - khách xác nhận chuyển khoản qua Zalo
+  if (typeof fbq === 'function') {
+    fbq('track', 'Purchase', {
+      content_name: 'Hanh Trinh 14 Ngay - Tim Lai Su Thanh Thoi',
+      value: 679000,
+      currency: 'VND'
+    });
+  }
+
   navigator.clipboard.writeText(zaloMessage).then(() => {
     alert('Đã sao chép tin nhắn! Hãy dán (paste) vào khung chat Zalo và gửi cho Tuyết nhé.');
     window.open('https://zalo.me/0972155200', '_blank');
@@ -439,6 +467,15 @@ function copyTransferCode() {
 // Email sẽ được gửi sau khi Sepay xác nhận tiền vào
 function confirmPayment() {
   localStorage.setItem('kh_paid', 'pending');
+
+  // Gửi sự kiện Purchase cho Facebook Pixel - khách đã xác nhận chuyển khoản xong
+  if (typeof fbq === 'function') {
+    fbq('track', 'Purchase', {
+      content_name: 'Hanh Trinh 14 Ngay - Tim Lai Su Thanh Thoi',
+      value: 679000,
+      currency: 'VND'
+    });
+  }
 
   const payload = {
     name: name,
